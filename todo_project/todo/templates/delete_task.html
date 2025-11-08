@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapşırığı Sil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0c0c;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .form-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.15); /* Qırmızı Neon Gölgə */
+        }
+        .delete-btn {
+            background-color: #FF0000;
+            color: #1a1a1a;
+            font-weight: 700;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .delete-btn:hover {
+            background-color: #FF3333;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+        .cancel-btn {
+            background-color: #444;
+            color: #e0e0e0;
+            transition: background-color 0.2s;
+        }
+        .cancel-btn:hover {
+            background-color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card w-full max-w-md p-8 rounded-2xl text-center">
+        <h1 class="text-3xl font-bold text-white mb-6 pb-3 border-b border-red-500/50">
+            <span class="text-red-500">Silinmə</span> Təsdiqi
+        </h1>
+        
+        <p class="text-xl text-gray-300 mb-6">
+            Siz əminsiniz ki, bu tapşırığı silmək istəyirsiniz?
+        </p>
+
+        <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-red-500 mb-8">
+            <p class="text-2xl font-semibold text-white truncate">{{ task.title }}</p>
+            {% if task.description %}
+                <p class="text-sm text-gray-400 mt-1 italic">{{ task.description }}</p>
+            {% endif %}
+            <p class="text-xs text-gray-500 mt-2">ID: {{ task.pk }}</p>
+        </div>
+
+        <form method="post" action="{% url 'delete_task' task.pk %}" class="flex justify-between space-x-4">
+            {% csrf_token %}
+            
+            <a href="{% url 'task_list' %}" class="cancel-btn flex-1 py-3 px-6 rounded-xl font-semibold">
+                Ləğv Et
+            </a>
+            
+            <button type="submit" class="delete-btn flex-1 py-3 px-6 rounded-xl shadow-lg shadow-red-500/30">
+                Bəli, Sil!
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapşırıq Siyahısı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0c0c;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .todo-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+        }
+        .task-item {
+            transition: all 0.2s;
+            border-left: 4px solid #333;
+        }
+        .task-item:hover {
+            background-color: #2a2a2a;
+        }
+        .task-item.completed {
+            border-left-color: #00FF00; /* Neon yaşıl xətt */
+            opacity: 0.7;
+        }
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .action-btn {
+            transition: all 0.2s;
+        }
+        .add-btn {
+            background-color: #00FFFF;
+            color: #1a1a1a;
+            font-weight: 700;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .add-btn:hover {
+            background-color: #33FFFF;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-card w-full max-w-2xl p-6 md:p-8 rounded-2xl mt-10">
+        <h1 class="text-4xl font-extrabold text-white mb-6 text-center pb-4 border-b border-cyan-400/50">
+            <span class="text-cyan-400">Tapşırıqlar</span> Siyahısı
+        </h1>
+        
+        <!-- YENI TAPŞIRIQ DÜYMƏSİ -->
+        <div class="flex justify-end mb-6">
+            <a href="{% url 'create_task' %}" class="add-btn py-3 px-6 rounded-xl shadow-lg shadow-cyan-500/30 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+                Yeni Tapşırıq Yarat
+            </a>
+        </div>
+
+        <!-- TAPŞIRIQLAR SİYAHISI -->
+        <div id="task-list" class="space-y-4">
+            
+            {% if tasks %}
+                {% for task in tasks %}
+                    <div class="task-item flex items-center justify-between p-4 rounded-xl border border-gray-800 transition duration-300 {% if task.completed %}completed{% endif %}">
+                        
+                        <!-- Tapşırıq Başlığı və Təsviri -->
+                        <div class="flex-grow min-w-0 pr-4">
+                            <h2 class="task-title text-xl font-semibold text-white truncate">{{ task.title }}</h2>
+                            {% if task.description %}
+                                <p class="text-sm text-gray-400 mt-1">{{ task.description }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- FƏALİYYƏT DÜYMƏLƏRİ -->
+                        <div class="flex space-x-2 shrink-0">
+                            <!-- Update/Edit Linki -->
+                            <a href="{% url 'update_task' task.pk %}" class="action-btn p-2 text-cyan-400 hover:text-cyan-200 bg-gray-700/50 rounded-lg" title="Redaktə Et">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zm-1.75 2.15l-4.286 4.286A2 2 0 008 11.414V14h2.586l4.286-4.286-2.586-2.586z" />
+                                </svg>
+                            </a>
+                            
+                            <!-- Delete Linki -->
+                            <a href="{% url 'delete_task' task.pk %}" class="action-btn p-2 text-red-500 hover:text-red-300 bg-gray-700/50 rounded-lg" title="Sil">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 10-2 0v6a1 1 0 102 0V8z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-gray-600 text-center py-8 text-xl border-t border-b border-gray-700">Hələ heç bir tapşırıq yoxdur. İlk tapşırığı yaratmaq üçün yuxarıdakı düymədən istifadə edin!</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
